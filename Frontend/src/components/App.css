@@ -1,0 +1,297 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+#root {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* App Container - Horizontal Layout */
+.app-container {
+  display: flex;
+  gap: 20px;
+  height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.camera-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+
+.songs-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+h1 {
+  color: #667eea;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 2em;
+  letter-spacing: 2px;
+}
+
+h2 {
+  color: #667eea;
+  margin-bottom: 20px;
+  font-size: 1.5em;
+  text-align: center;
+}
+
+h3 {
+  color: #764ba2;
+  margin-bottom: 15px;
+}
+
+h4 {
+  color: #555;
+}
+
+p {
+  line-height: 1.6;
+  color: #666;
+}
+
+/* Button Styling */
+button {
+  transition: all 0.3s ease;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 12px 24px;
+  font-size: 14px;
+  border: none;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Video Container */
+video {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s;
+  border-radius: 10px;
+  width: 100%;
+  height: auto;
+}
+
+video:hover {
+  transform: scale(1.02);
+}
+
+canvas {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  width: 100%;
+  height: auto;
+}
+
+/* Mood Display */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.mood-display {
+  animation: pulse 2s infinite;
+}
+
+/* Container Styling */
+div[style*="padding: 30px"],
+div[style*="padding: 20px"] {
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  animation: slideIn 0.5s ease-out;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .app-container {
+    flex-direction: column;
+    height: auto;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .camera-section,
+  .songs-section {
+    flex: 1;
+    min-height: 500px;
+  }
+
+  h1 {
+    font-size: 1.6em;
+  }
+
+  h2 {
+    font-size: 1.2em;
+  }
+
+  video,
+  canvas {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .camera-section,
+  .songs-section {
+    flex: 1;
+    min-height: 400px;
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 1.3em;
+  }
+
+  h2 {
+    font-size: 1em;
+  }
+
+  video,
+  canvas {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  #root {
+    padding: 10px;
+  }
+
+  button {
+    padding: 8px 16px;
+    font-size: 12px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    flex-direction: column;
+    height: auto;
+    padding: 5px;
+    gap: 5px;
+  }
+
+  .camera-section,
+  .songs-section {
+    min-height: 300px;
+    padding: 8px;
+  }
+
+  h1 {
+    font-size: 1.1em;
+  }
+
+  h2 {
+    font-size: 0.9em;
+  }
+
+  video,
+  canvas {
+    width: 100% !important;
+    max-width: 90vw;
+  }
+
+  div[style*="padding: 20px"],
+  div[style*="padding: 30px"] {
+    padding: 8px !important;
+    margin: 0;
+  }
+}
